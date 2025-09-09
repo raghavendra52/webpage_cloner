@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Website Cloner</title>
+	<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+	<nav class="navbar">
+		<div class="nav-left">Website Cloner</div>
+		<div class="nav-right">
+			<button id="themeToggle" aria-label="Toggle Theme">🌙</button>
+			<div class="menu">
+				<button id="menuBtn">Menu ▾</button>
+				<div id="menuDropdown" class="dropdown hidden">
+					<a href="#" id="helpLink">Help</a>
+					<a href="https://www.gnu.org/licenses/gpl-3.0.en.html" target="_blank" rel="noopener">License</a>
+				</div>
+			</div>
+		</div>
+	</nav>
+
+	<main class="container">
+		<section class="card">
+			<label for="urlInput">Website URL</label>
+			<input type="url" id="urlInput" placeholder="https://example.com" required>
+
+			<label for="outputDir">Output Folder</label>
+			<div class="row">
+				<input type="text" id="outputDir" placeholder="Leave empty to use ./downloads/<host>">
+				<button id="browseBtn">Browse…</button>
+			</div>
+
+			<label for="maxPages">Max Pages (same site)</label>
+			<input type="number" id="maxPages" min="1" max="5000" value="200">
+
+			<div class="actions">
+				<button id="cloneBtn">Clone</button>
+				<button id="serveBtn" disabled>Open Localhost</button>
+			</div>
+			<pre id="status" class="status"></pre>
+		</section>
+	</main>
+
+	<div id="helpModal" class="modal hidden">
+		<div class="modal-content">
+			<h2>How to use</h2>
+			<ol>
+				<li>Paste the website URL.</li>
+				<li>(Optional) Select an output folder.</li>
+				<li>Click Clone. When done, click Open Localhost to view files.</li>
+			</ol>
+			<button id="closeHelp">Close</button>
+		</div>
+	</div>
+
+	<script src="/static/script.js"></script>
+</body>
+</html> 
